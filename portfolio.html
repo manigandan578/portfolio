@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manigandan | Data Analyst</title>
+
+<style>
+/* ---------- RESET ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Trebuchet MS", sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #020617, #0f172a);
+    color: #e5e7eb;
+    overflow-x: hidden;
+}
+
+/* ---------- HEADER ---------- */
+header {
+    padding: 20px 50px;
+    background: rgba(2,6,23,0.9);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h3 {
+    color: #38bdf8;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #e5e7eb;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #38bdf8;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ---------- SECTIONS ---------- */
+section {
+    padding: 90px 60px;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1s ease;
+}
+
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- HOME ---------- */
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.home h1 {
+    font-size: 3.5rem;
+    color: #38bdf8;
+    min-height: 70px;
+    text-shadow: 0 0 15px rgba(56,189,248,0.6);
+}
+
+.home p {
+    margin-top: 20px;
+    max-width: 500px;
+    font-size: 1.1rem;
+    color: #cbd5f5;
+}
+
+/* ---------- IMAGE (ANIME STYLE) ---------- */
+.image-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 4s ease-in-out infinite;
+}
+
+.image-container img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    z-index: 2;
+    border: 4px solid #38bdf8;
+    background: #020617;
+    transition: transform 0.4s ease;
+}
+
+.image-container:hover img {
+    transform: scale(1.1) rotate(2deg);
+}
+
+.aura {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,0.6), transparent 70%);
+    filter: blur(25px);
+    animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    60% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.6; }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    60% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+/* ---------- ABOUT ---------- */
+.about {
+    background: rgba(2,6,23,0.85);
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(56,189,248,0.15);
+}
+
+/* ---------- PROJECTS ---------- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background: #0f172a;
+    padding: 25px;
+    border-radius: 12px;
+    position: relative;
+    transition: 0.4s ease;
+}
+
+.project-card::before {
+    content: "DATA PROJECT";
+    position: absolute;
+    top: 10px;
+    right: -40px;
+    background: #38bdf8;
+    color: #020617;
+    padding: 5px 40px;
+    transform: rotate(45deg);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.project-card:hover {
+    transform: scale(1.05) rotate(-1deg);
+    box-shadow: 0 20px 40px rgba(56,189,248,0.35);
+}
+
+/* ---------- CONTACT ---------- */
+.contact form {
+    max-width: 400px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: none;
+}
+
+/* ---------- CONTACT INFO ---------- */
+.contact-box {
+    background: rgba(2,6,23,0.85);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    box-shadow: 0 0 30px rgba(56,189,248,0.2);
+}
+
+.contact-box p {
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+    color: #cbd5f5;
+    transition: transform 0.3s ease;
+}
+
+.contact-box p:hover {
+    transform: translateX(10px);
+    color: #38bdf8;
+}
+
+.contact-box a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.contact-box a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #020617;
+    color: #94a3b8;
+    margin-top: 60px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <h3>☠️ Portfolio</h3>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+</header>
+
+<section class="home show" id="home">
+<div>
+    <h1><span id="typing"></span></h1>
+    <p id="subtitle"></p>
+</div>
+
+<div class="image-container">
+    <div class="aura"></div>
+    <img src="WhatsApp Image 2025-10-25 at 11.56.42_cd3facbf.jpg" alt="Your Photo">
+</div>
+</section>
+
+<section class="about" id="about">
+<h2>About Me</h2>
+<p>
+I am an aspiring <strong>Data Analyst</strong> passionate about extracting insights
+from data. I work with Python, SQL, Excel, and data visualization techniques
+to solve real-world problems using data-driven approaches.
+</p>
+</section>
+
+<section class="projects" id="projects">
+<h2>Projects</h2>
+<div class="projects-grid">
+
+    <div class="project-card">
+        <h3>🌱 Plant Disease Detection</h3>
+        <p>
+        Analyzed plant image and health datasets to detect and classify plant diseases,
+        helping improve early diagnosis and crop productivity.
+        </p>
+    </div>
+
+    <div class="project-card">
+        <h3>💳 Credit Card Fraud Detection</h3>
+        <p>
+        Built a data-driven model to identify fraudulent credit card transactions
+        by analyzing transaction patterns and anomalies.
+        </p>
+    </div>
+
+    <div class="project-card">
+        <h3>📊 Regional Sales Analysis</h3>
+        <p>
+        Performed regional sales analysis to identify top-performing areas,
+        trends, and actionable business insights using structured data.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<section class="contact show" id="contact">
+<h2>Contact Me</h2>
+
+<div class="contact-box">
+    <p>📧 <strong>Email:</strong> tmanigandan01@gmail.com</p>
+    <p>📱 <strong>Phone:</strong> +91 8825940089</p>
+    <p>🌍 <strong>Address:</strong> 1/32 Theradi street veppor</p>
+    <p>💼 <strong>LinkedIn:</strong>
+        <a href="https://www.linkedin.com/in/manigandan-t-99624838a">https://www.linkedin.com/in/manigandan-t-99624838a</a>
+    </p>
+    <p>🐙 <strong>GitHub:</strong>
+        <a href="https://github.com/manigandan578">
+            https://github.com/manigandan578
+        </a>
+    </p>
+</div>
+</section>
+
+<footer>
+© 2025 Your Name | Aspiring Data Analyst ☠️📊
+</footer>
+
+<script>
+/* ---------- TYPING ANIMATION ---------- */
+const typingText = " Hi, I'm T Manigandan an Aspiring Data Analyst.";
+const subtitleText = "Turning data into insights through analysis and visualization.  I enjoy working with data to uncover patterns, solve problems, and support better decision-making.";
+
+let i = 0;
+let m=0;
+let j = 0;
+
+function typeTitle() {
+    if (i < typingText.length) {
+        document.getElementById("typing").innerHTML += typingText.charAt(i);
+        i++;
+        setTimeout(typeTitle, 100);
+    } else {
+        setTimeout(typeSubtitle, 500);
+    }
+}
+
+
+function typeSubtitle() {
+    if (j < subtitleText.length) {
+        document.getElementById("subtitle").innerHTML += subtitleText.charAt(j);
+        j++;
+        setTimeout(typeSubtitle, 40);
+    }
+}
+
+window.onload = typeTitle;
+
+
+/* ---------- SCROLL ANIMATION ---------- */
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < window.innerHeight / 1.2) {
+            sec.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
